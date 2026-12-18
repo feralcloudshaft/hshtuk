@@ -1,0 +1,34 @@
+{
+  "name": "HeavierHand",
+  "source": "aeon",
+  "verified": true,
+  "category": "Access",
+  "klass": "GATE",
+  "template": "freeform",
+  "stage": "deployed",
+  "flags": "0x10C4",
+  "addresses": {
+    "ethereum": "0xBc674333E0f06C24b164deE6bdE1CaA3e44710c4",
+    "base": "0x69072454d019C4167007C070Ee49CF06c8aC50C4",
+    "robinhood": "0x368575b8712E7A6b56B309F6b3CE20549e9C90C4",
+    "monad": "0x4429A70F33907c1b5f7471675D56cDF5090190c4",
+    "bnb": "0x26589E4873E7F5E0F3e0D20782A61c2495Fe90c4",
+    "arbitrum": "0xdaC850494b2A31c21b8AB6d22c4Af846A9f790c4",
+    "unichain": "0xC3bFb8010F83E013FE9DE2525A8Be575310BD0c4"
+  },
+  "mechanic": "Keeps a pool trading around the price it opened at, within a 10% band.",
+  "plain": "The pool remembers the price it launched at. While the price stays within about 10% of that reference, a swap must pay in the side the pool has grown heavier on; once the price drifts more than 10% away, the gate flips and admits only the trade that pushes it back toward the reference, so the pool can never be shut. It works for any token pair and any starting price, not just a 1:1 pool.",
+  "rules": [
+    "Everything is judged against the pool's own opening price, not an implicit 1.0.",
+    "Within about 10% of that reference you may only pay in the heavier (or equal) side.",
+    "Past the 10% band only the rebalancing leg is admitted, so the pool is never one-directional."
+  ],
+  "fee": {
+    "kind": "none",
+    "bps": 0,
+    "recipient": "",
+    "note": "No fee of its own"
+  },
+  "date": "2026-08-01",
+  "auditUrl": "https://github.com/aeonfun/univ4-hooks/blob/main/audits/heavierhand.md"
+}

@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Hook catalog
+    url: https://github.com/aeonfun/univ4-hooks/blob/main/HOOKS.md
+    about: Browse every listed hook.
+  - name: Hook format + contributing
+    url: https://github.com/aeonfun/univ4-hooks/blob/main/CONTRIBUTING.md
+    about: How submissions are formatted, validated, and published.

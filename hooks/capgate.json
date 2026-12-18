@@ -1,0 +1,34 @@
+{
+  "name": "CapGate",
+  "source": "aeon",
+  "verified": true,
+  "category": "Access",
+  "klass": "GATE",
+  "template": "freeform",
+  "stage": "deployed",
+  "flags": "0xC4",
+  "addresses": {
+    "ethereum": "0x62Edc83Dc155F9dE77A58c65D9AD5762158f00c4",
+    "base": "0xa12bF4fC954B37cbe7Acc2fA652328071F8b00c4",
+    "robinhood": "0x57777eb796b2b01AeF0A0a6752217C5DBe9a00C4",
+    "monad": "0x00f39795c6d49B24de38a232b0F5d4BDfe4200c4",
+    "bnb": "0x58CAA0d759D282d4C505a15681d8Dd3A724580c4",
+    "arbitrum": "0x81e4FDB9a9787800aef889bA112AAdddd43C80c4",
+    "unichain": "0x27D5FDf460643EB270B6E836d218968D6D7400C4"
+  },
+  "mechanic": "Rejects any swap larger than 5% of the pool's reserve of the token being spent.",
+  "plain": "The maximum trade size scales with the pool: any swap whose amount is more than 5% of the pool's reserve of that same token is rejected before it runs. Because the cap is a fraction of the pool rather than a fixed token count, it behaves the same across any token decimals, so big players ('whales') must break their order into smaller pieces or take it elsewhere.",
+  "rules": [
+    "A swap may move at most 5% of the pool's reserve of the token being spent.",
+    "The cap is a fraction of the pool, so it works the same regardless of token decimals.",
+    "Oversized swaps revert before they run."
+  ],
+  "fee": {
+    "kind": "none",
+    "bps": 0,
+    "recipient": "",
+    "note": "No fee of its own"
+  },
+  "date": "2026-08-03",
+  "auditUrl": "https://github.com/aeonfun/univ4-hooks/blob/main/audits/capgate.md"
+}

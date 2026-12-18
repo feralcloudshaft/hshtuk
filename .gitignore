@@ -1,0 +1,14 @@
+out/
+cache/
+broadcast/
+.DS_Store
+
+# python
+__pycache__/
+*.pyc
+
+# analyze-hook / weekly-sync workflow scratch files
+submission_summary.md
+pr_body.md
+issue_comment.md
+sync_summary.md

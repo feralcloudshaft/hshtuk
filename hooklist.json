@@ -1,0 +1,661 @@
+{
+  "name": "aeon univ4 hook list",
+  "aeonFee": {
+    "bps": 10,
+    "recipient": "0xF1E958db7D1e4C074377946018Ad645db4FB158e"
+  },
+  "chains": {
+    "ethereum": {
+      "chainId": 1,
+      "name": "Ethereum",
+      "explorer": "https://etherscan.io",
+      "explorerApiType": "etherscan",
+      "explorerApi": "https://api.etherscan.io/v2/api"
+    },
+    "base": {
+      "chainId": 8453,
+      "name": "Base",
+      "explorer": "https://basescan.org",
+      "explorerApiType": "etherscan",
+      "explorerApi": "https://api.etherscan.io/v2/api"
+    },
+    "robinhood": {
+      "chainId": 4663,
+      "name": "Robinhood",
+      "explorer": "https://robinhoodchain.blockscout.com",
+      "explorerApiType": "blockscout",
+      "explorerApi": "https://robinhoodchain.blockscout.com/api"
+    },
+    "monad": {
+      "chainId": 143,
+      "name": "Monad",
+      "explorer": "https://monadscan.com",
+      "explorerApiType": "etherscan",
+      "explorerApi": "https://api.etherscan.io/v2/api"
+    },
+    "bnb": {
+      "chainId": 56,
+      "name": "BNB Chain",
+      "explorer": "https://bscscan.com",
+      "explorerApiType": "etherscan",
+      "explorerApi": "https://api.etherscan.io/v2/api"
+    },
+    "arbitrum": {
+      "chainId": 42161,
+      "name": "Arbitrum",
+      "explorer": "https://arbiscan.io",
+      "explorerApiType": "etherscan",
+      "explorerApi": "https://api.etherscan.io/v2/api"
+    },
+    "unichain": {
+      "chainId": 130,
+      "name": "Unichain",
+      "explorer": "https://uniscan.xyz",
+      "explorerApiType": "etherscan",
+      "explorerApi": "https://api.etherscan.io/v2/api"
+    },
+    "elysium": {
+      "chainId": 99901,
+      "name": "Elysium",
+      "explorer": "https://elysium.kinetiq.xyz/explorer",
+      "explorerApiType": "blockscout",
+      "explorerApi": "https://elysium.kinetiq.xyz/explorer/api"
+    }
+  },
+  "count": 16,
+  "verifiedCount": 14,
+  "communityCount": 2,
+  "hooks": [
+    {
+      "name": "DynamicFee",
+      "source": "aeon",
+      "verified": true,
+      "category": "Fees",
+      "klass": "FEE",
+      "template": "dynamic",
+      "stage": "template",
+      "flags": "0x10C4",
+      "addresses": {
+        "robinhood": "0x7566a3BFbE88C06BC5F33FEA927f461e8279d0C4",
+        "ethereum": "0x80F48fDCa095D081a3fE7843AB234C5533a450c4",
+        "base": "0x723b16eF13a1b9A2BD63238BEC47cDF1d4A010C4",
+        "monad": "0x86037d62EceCd7E380984Ad9d24dd0c5112d50C4"
+      },
+      "mechanic": "The swap fee goes up when the market is volatile and back down when it's calm.",
+      "plain": "The trading fee isn't fixed. When lots of people are trading and the price is swinging around, the fee goes up. When things settle down, it drops back. So you only pay extra when the market is wild - and the pool earns more exactly when it's busiest.",
+      "rules": [
+        "Swap fee floats with recent volatility - calm markets pay the floor.",
+        "The fee climbs as price swings widen, so the pool earns most when it's busiest.",
+        "Fee changes are automatic and onchain - no operator sets them by hand."
+      ],
+      "fee": {
+        "kind": "dynamic",
+        "bps": null,
+        "recipient": "LP",
+        "note": "Dynamic swap fee, rises with volatility"
+      },
+      "date": "2026-07-30",
+      "auditUrl": "https://github.com/aeonfun/univ4-hooks/blob/main/audits/dynamicfee.md",
+      "flagBits": 4292,
+      "callbacks": [
+        "afterInitialize",
+        "beforeSwap",
+        "afterSwap",
+        "afterSwapReturnDelta"
+      ]
+    },
+    {
+      "name": "NoOp",
+      "source": "aeon",
+      "verified": true,
+      "category": "Access",
+      "klass": "GATE",
+      "template": "noop",
+      "stage": "template",
+      "flags": "0xC4",
+      "addresses": {
+        "robinhood": "0x8EF1699f78F830375239F6f3165cB72D5b64c0c4",
+        "ethereum": "0xc8FA143077D632A056a9A970cE71E3BdcF01C0c4",
+        "base": "0xFBa729A7d8fc48cBb261A845A0f26281ED7800C4",
+        "monad": "0x707A3072E285A2e2398253A30Bf6Bd7b5a7B40c4"
+      },
+      "mechanic": "Does nothing to your trade - the blank template to build your own hook on.",
+      "plain": "This hook does nothing to your trade. It lets every swap go through exactly as-is and only takes the standard protocol fee. It's the empty template: start here, then add your own rule to make it do something.",
+      "rules": [
+        "Every swap passes through exactly as submitted.",
+        "No rule beyond the standard protocol fee applies.",
+        "The blank template - fork it and add your own logic."
+      ],
+      "fee": {
+        "kind": "none",
+        "bps": 0,
+        "recipient": "",
+        "note": "No fee of its own"
+      },
+      "date": "2026-07-31",
+      "auditUrl": "https://github.com/aeonfun/univ4-hooks/blob/main/audits/noop.md",
+      "flagBits": 196,
+      "callbacks": [
+        "beforeSwap",
+        "afterSwap",
+        "afterSwapReturnDelta"
+      ]
+    },
+    {
+      "name": "BlockEcho",
+      "source": "aeon",
+      "verified": true,
+      "category": "Games",
+      "klass": "GATE",
+      "template": "freeform",
+      "stage": "deployed",
+      "flags": "0xC4",
+      "addresses": {
+        "robinhood": "0xf2f992Fe611f64ECFcc413c420F558C85A7480c4",
+        "ethereum": "0x66F4a8433885d2838AE760393c3BDbdCBd8D40C4",
+        "base": "0x5e48f905661D75501CA756eDB3403dA98F0400C4",
+        "monad": "0x15d90705718D052D32eB8e34271E8743C26E40C4"
+      },
+      "mechanic": "A playful lock: your trade clears only when its amount matches the current block number.",
+      "plain": "Every block on the chain has a number that ticks up over time. Your trade only clears if the amount you're swapping ends in the same last digits as the current block number. A playful lock tied to the chain's own clock - retry on the next block and it changes.",
+      "rules": [
+        "A swap clears only when its amount matches the current block number's last digits.",
+        "Miss and the swap reverts - the target moves each block.",
+        "Retry on the next block for a fresh number."
+      ],
+      "fee": {
+        "kind": "none",
+        "bps": 0,
+        "recipient": "",
+        "note": "No fee of its own"
+      },
+      "date": "2026-08-01",
+      "auditUrl": "https://github.com/aeonfun/univ4-hooks/blob/main/audits/blockecho.md",
+      "flagBits": 196,
+      "callbacks": [
+        "beforeSwap",
+        "afterSwap",
+        "afterSwapReturnDelta"
+      ]
+    },
+    {
+      "name": "HeavierHand",
+      "source": "aeon",
+      "verified": true,
+      "category": "Access",
+      "klass": "GATE",
+      "template": "freeform",
+      "stage": "deployed",
+      "flags": "0x10C4",
+      "addresses": {
+        "ethereum": "0xBc674333E0f06C24b164deE6bdE1CaA3e44710c4",
+        "base": "0x69072454d019C4167007C070Ee49CF06c8aC50C4",
+        "robinhood": "0x368575b8712E7A6b56B309F6b3CE20549e9C90C4",
+        "monad": "0x4429A70F33907c1b5f7471675D56cDF5090190c4",
+        "bnb": "0x26589E4873E7F5E0F3e0D20782A61c2495Fe90c4",
+        "arbitrum": "0xdaC850494b2A31c21b8AB6d22c4Af846A9f790c4",
+        "unichain": "0xC3bFb8010F83E013FE9DE2525A8Be575310BD0c4"
+      },
+      "mechanic": "Keeps a pool trading around the price it opened at, within a 10% band.",
+      "plain": "The pool remembers the price it launched at. While the price stays within about 10% of that reference, a swap must pay in the side the pool has grown heavier on; once the price drifts more than 10% away, the gate flips and admits only the trade that pushes it back toward the reference, so the pool can never be shut. It works for any token pair and any starting price, not just a 1:1 pool.",
+      "rules": [
+        "Everything is judged against the pool's own opening price, not an implicit 1.0.",
+        "Within about 10% of that reference you may only pay in the heavier (or equal) side.",
+        "Past the 10% band only the rebalancing leg is admitted, so the pool is never one-directional."
+      ],
+      "fee": {
+        "kind": "none",
+        "bps": 0,
+        "recipient": "",
+        "note": "No fee of its own"
+      },
+      "date": "2026-08-01",
+      "auditUrl": "https://github.com/aeonfun/univ4-hooks/blob/main/audits/heavierhand.md",
+      "flagBits": 4292,
+      "callbacks": [
+        "afterInitialize",
+        "beforeSwap",
+        "afterSwap",
+        "afterSwapReturnDelta"
+      ]
+    },
+    {
+      "name": "TailTwins",
+      "source": "aeon",
+      "verified": true,
+      "category": "Games",
+      "klass": "GATE",
+      "template": "freeform",
+      "stage": "deployed",
+      "flags": "0xC4",
+      "addresses": {
+        "robinhood": "0x971Df49844604E44514120682eAc3fcDC4F5C0c4",
+        "ethereum": "0x50220C80DA4280afB2D86AD4a6B28f9dfF46C0c4",
+        "base": "0x9818dDD1102c9606Cd693aC17A7B8B17609480c4",
+        "monad": "0x75e7B5A738884F37086c2Be7789A883Ca6ce80C4"
+      },
+      "mechanic": "Your trade must match the pool's live price on its last digit - a moving target.",
+      "plain": "The pool has a live price that changes a little with every trade. Your swap only goes through if its last digit matches the price's last digit. Since each trade moves the price, the target keeps moving - you're aiming at a number that won't hold still.",
+      "rules": [
+        "A swap clears only if its last digit matches the pool price's last digit.",
+        "Each trade moves the price, so the target keeps shifting.",
+        "You're aiming at a number that won't hold still."
+      ],
+      "fee": {
+        "kind": "none",
+        "bps": 0,
+        "recipient": "",
+        "note": "No fee of its own"
+      },
+      "date": "2026-08-02",
+      "auditUrl": "https://github.com/aeonfun/univ4-hooks/blob/main/audits/tailtwins.md",
+      "flagBits": 196,
+      "callbacks": [
+        "beforeSwap",
+        "afterSwap",
+        "afterSwapReturnDelta"
+      ]
+    },
+    {
+      "name": "TotalizerTrap",
+      "source": "aeon",
+      "verified": true,
+      "category": "Games",
+      "klass": "GATE",
+      "template": "freeform",
+      "stage": "deployed",
+      "flags": "0xC4",
+      "addresses": {
+        "robinhood": "0x1e27183E12a9C108DD850E022f26870B12a200C4",
+        "ethereum": "0x190bCa1A2f6CAd09efAE5d0BAb9564553Ba640C4",
+        "base": "0xA7a62422d13C7648cA53ad91E9268ac4bFC6C0c4",
+        "monad": "0x57E6efF5Cc442EFeEebB79D108CCb7C01086c0c4"
+      },
+      "mechanic": "Blocks your trade if it pushes the pool's all-time volume onto a multiple of 11.",
+      "plain": "The pool adds up every trade ever made into one running total. If your trade would push that total onto an exact multiple of 11, it gets blocked. Almost every swap passes fine - now and then one lands on the trap and bounces.",
+      "rules": [
+        "The pool tracks all-time cumulative volume.",
+        "A swap that would land the running total on a multiple of 11 is blocked.",
+        "Every other swap passes normally."
+      ],
+      "fee": {
+        "kind": "none",
+        "bps": 0,
+        "recipient": "",
+        "note": "No fee of its own"
+      },
+      "date": "2026-08-02",
+      "auditUrl": "https://github.com/aeonfun/univ4-hooks/blob/main/audits/totalizertrap.md",
+      "flagBits": 196,
+      "callbacks": [
+        "beforeSwap",
+        "afterSwap",
+        "afterSwapReturnDelta"
+      ]
+    },
+    {
+      "name": "CapGate",
+      "source": "aeon",
+      "verified": true,
+      "category": "Access",
+      "klass": "GATE",
+      "template": "freeform",
+      "stage": "deployed",
+      "flags": "0xC4",
+      "addresses": {
+        "ethereum": "0x62Edc83Dc155F9dE77A58c65D9AD5762158f00c4",
+        "base": "0xa12bF4fC954B37cbe7Acc2fA652328071F8b00c4",
+        "robinhood": "0x57777eb796b2b01AeF0A0a6752217C5DBe9a00C4",
+        "monad": "0x00f39795c6d49B24de38a232b0F5d4BDfe4200c4",
+        "bnb": "0x58CAA0d759D282d4C505a15681d8Dd3A724580c4",
+        "arbitrum": "0x81e4FDB9a9787800aef889bA112AAdddd43C80c4",
+        "unichain": "0x27D5FDf460643EB270B6E836d218968D6D7400C4"
+      },
+      "mechanic": "Rejects any swap larger than 5% of the pool's reserve of the token being spent.",
+      "plain": "The maximum trade size scales with the pool: any swap whose amount is more than 5% of the pool's reserve of that same token is rejected before it runs. Because the cap is a fraction of the pool rather than a fixed token count, it behaves the same across any token decimals, so big players ('whales') must break their order into smaller pieces or take it elsewhere.",
+      "rules": [
+        "A swap may move at most 5% of the pool's reserve of the token being spent.",
+        "The cap is a fraction of the pool, so it works the same regardless of token decimals.",
+        "Oversized swaps revert before they run."
+      ],
+      "fee": {
+        "kind": "none",
+        "bps": 0,
+        "recipient": "",
+        "note": "No fee of its own"
+      },
+      "date": "2026-08-03",
+      "auditUrl": "https://github.com/aeonfun/univ4-hooks/blob/main/audits/capgate.md",
+      "flagBits": 196,
+      "callbacks": [
+        "beforeSwap",
+        "afterSwap",
+        "afterSwapReturnDelta"
+      ]
+    },
+    {
+      "name": "CrownClash",
+      "source": "aeon",
+      "verified": true,
+      "category": "Rewards",
+      "klass": "VALUE",
+      "template": "freeform",
+      "stage": "deployed",
+      "flags": "0x44",
+      "addresses": {
+        "robinhood": "0xcbbc0818c555bFf795a2ab6261D224E793678044",
+        "ethereum": "0xb09AbA41D397474e6C25a625f87eF8c200480044",
+        "base": "0xD24D29a47Adb8786072Ab2Cb9925dC8Ba36Bc044",
+        "monad": "0xb268D7930580E7717B72804190FE910d2c200044"
+      },
+      "mechanic": "A live volume leaderboard - trade the most to hold the crown. 0.07% of each trade to the treasury.",
+      "plain": "Every trade pays a tiny 0.07% into the treasury and adds that amount to your personal running score. Whoever has traded the most holds the 'crown'. It's a live leaderboard kept entirely onchain - trade more than the current leader to take the top spot.",
+      "rules": [
+        "Every trade pays 0.07% to the treasury and adds that amount to your score.",
+        "Whoever has traded the most holds the onchain crown.",
+        "The leaderboard lives entirely onchain - out-trade the leader to take it."
+      ],
+      "fee": {
+        "kind": "fixed",
+        "bps": 7,
+        "recipient": "treasury",
+        "note": "0.07% of each swap to the treasury"
+      },
+      "date": "2026-08-03",
+      "auditUrl": "https://github.com/aeonfun/univ4-hooks/blob/main/audits/crownclash.md",
+      "flagBits": 68,
+      "callbacks": [
+        "afterSwap",
+        "afterSwapReturnDelta"
+      ]
+    },
+    {
+      "name": "ExactInGate",
+      "source": "aeon",
+      "verified": true,
+      "category": "Access",
+      "klass": "GATE",
+      "template": "freeform",
+      "stage": "deployed",
+      "flags": "0xC4",
+      "addresses": {
+        "robinhood": "0x2c10AfB513a6505beFB74dFdF5800B392C9f00c4",
+        "ethereum": "0x95c9Fa3cd4067A0fd69fB41D291C79193B5500C4",
+        "base": "0xeC78eE3F1FC117415a8006A0344Ccaff30aa40C4",
+        "monad": "0x7810753D326c0E4b9755b5FA09a8b8998C75C0C4"
+      },
+      "mechanic": "Only allows \"spend exactly this much\" trades; \"get exactly this much\" is blocked.",
+      "plain": "There are two ways to place a swap: say exactly how much you'll spend, or say exactly how much you want to receive. This hook only allows the first - 'spend exactly this much'. Orders that demand an exact amount out are turned away.",
+      "rules": [
+        "Only exact-input swaps ('spend exactly this much') are allowed.",
+        "Exact-output swaps ('receive exactly this much') are rejected."
+      ],
+      "fee": {
+        "kind": "none",
+        "bps": 0,
+        "recipient": "",
+        "note": "No fee of its own"
+      },
+      "date": "2026-08-03",
+      "auditUrl": "https://github.com/aeonfun/univ4-hooks/blob/main/audits/exactingate.md",
+      "flagBits": 196,
+      "callbacks": [
+        "beforeSwap",
+        "afterSwap",
+        "afterSwapReturnDelta"
+      ]
+    },
+    {
+      "name": "LegacyLedger",
+      "source": "aeon",
+      "verified": true,
+      "category": "Rewards",
+      "klass": "VALUE",
+      "template": "freeform",
+      "stage": "deployed",
+      "flags": "0x44",
+      "addresses": {
+        "robinhood": "0x70dEc3A54943fd96Fe460ff74172038F57208044",
+        "ethereum": "0x9c9f5e18c8530E96c735704471542E72a7a00044",
+        "base": "0xDb4a0eb0410407d6C22A35c27288834e0D9F4044",
+        "monad": "0xf50C9B994A5A0Aba3EB1b7E044f88B2f12f1c044"
+      },
+      "mechanic": "The more you trade, the higher your onchain loyalty tier. 0.05% of each trade to the treasury.",
+      "plain": "Every trade pays 0.05% to the treasury and earns you a loyalty mark. Those marks add up over time and move you into higher loyalty tiers. The more you trade, the higher your standing - status that builds up and stays recorded onchain.",
+      "rules": [
+        "Every trade pays 0.05% to the treasury and earns a loyalty mark.",
+        "Marks accumulate into higher loyalty tiers over time.",
+        "Your standing is recorded permanently onchain."
+      ],
+      "fee": {
+        "kind": "fixed",
+        "bps": 5,
+        "recipient": "treasury",
+        "note": "0.05% of each swap to the treasury"
+      },
+      "date": "2026-08-03",
+      "auditUrl": "https://github.com/aeonfun/univ4-hooks/blob/main/audits/legacyledger.md",
+      "flagBits": 68,
+      "callbacks": [
+        "afterSwap",
+        "afterSwapReturnDelta"
+      ]
+    },
+    {
+      "name": "DailyWindowGate",
+      "source": "aeon",
+      "verified": true,
+      "category": "Access",
+      "klass": "GATE",
+      "template": "freeform",
+      "stage": "deployed",
+      "flags": "0x80",
+      "addresses": {
+        "base": "0x752B180116f5110dCBEa9564a43ACBEF82ebc080"
+      },
+      "mechanic": "Swaps clear only during a fixed 10-minute daily window (00:00-00:10 UTC); every other time reverts.",
+      "plain": "This pool only lets swaps go through during a 10-minute window at the very start of each UTC day - from 00:00:00 up to, but not including, 00:10:00. At any other time a swap attempt reverts. Adding and removing liquidity is never blocked, so liquidity providers can enter or exit whenever they want and can never get locked in.",
+      "rules": [
+        "Swaps succeed only when (block.timestamp mod 86400) is in [0, 600) - 00:00:00 to 00:10:00 UTC, open inclusive, close exclusive.",
+        "Every swap outside that daily 10-minute window reverts with TradingWindowClosed.",
+        "Liquidity add and remove are ungated at all times, so LPs are never locked."
+      ],
+      "fee": {
+        "kind": "none",
+        "bps": 0,
+        "recipient": "",
+        "note": "No fee of its own"
+      },
+      "date": "2026-09-04",
+      "deployer": "0x0DE98e661606EcFC448da7A8276DdE4de45200C8",
+      "auditUrl": "https://github.com/aeonfun/univ4-hooks/blob/main/audits/dailywindowgate.md",
+      "flagBits": 128,
+      "callbacks": [
+        "beforeSwap"
+      ]
+    },
+    {
+      "name": "MarketHoursGate",
+      "source": "aeon",
+      "verified": true,
+      "category": "Access",
+      "klass": "GATE",
+      "template": "freeform",
+      "stage": "deployed",
+      "flags": "0x80",
+      "addresses": {
+        "base": "0x82086452Fe75Cb217F44Cf8c33af638bf9018080"
+      },
+      "mechanic": "Swaps only clear during standard U.S. market hours; every other window reverts.",
+      "plain": "This hook gates every swap on the pool behind the regular U.S. stock market schedule: 9:30 AM to 4:00 PM Eastern time, Monday through Friday. Attempt a trade outside that window - nights, weekends, or before the open - and the swap reverts instead of executing. The check reads the block's timestamp at the moment of execution, so it can't be front-run by timing a transaction ahead of the open.",
+      "rules": [
+        "Swaps are only allowed Monday-Friday, 09:30-16:00 America/New_York.",
+        "Any swap attempted outside that window reverts in beforeSwap.",
+        "The time check uses block.timestamp at execution, not the time the transaction was submitted."
+      ],
+      "fee": {
+        "kind": "none",
+        "bps": 0,
+        "recipient": "",
+        "note": "No fee of its own"
+      },
+      "date": "2026-09-04",
+      "deployer": "0x0DE98e661606EcFC448da7A8276DdE4de45200C8",
+      "auditUrl": "https://github.com/aeonfun/univ4-hooks/blob/main/audits/markethoursgate.md",
+      "flagBits": 128,
+      "callbacks": [
+        "beforeSwap"
+      ]
+    },
+    {
+      "name": "LastBuyerWins",
+      "source": "aeon",
+      "verified": true,
+      "category": "Games",
+      "klass": "VALUE",
+      "template": "freeform",
+      "stage": "deployed",
+      "flags": "0x20CC",
+      "addresses": {
+        "base": "0x5D505d56d4B62f5F83493b4acb03353bBde760CC",
+        "robinhood": "0x94DE41E76700443F3d6673a397B00d41CF6ea0cc"
+      },
+      "mechanic": "Every big enough buy resets a 1 hour clock. When it hits zero, the last buyer takes 80% of the pot.",
+      "plain": "A countdown game for ETH pools. Every trade pays 0.2% of its ETH side into the pool's pot. A buy above the current minimum makes you the last buyer and resets a 1 hour clock. If nobody buys before the clock runs out, you win 80% of the pot and the other 20% starts the next round. The minimum buy rises with the pot (1% of it), so a big pot cannot be sniped with dust. Winnings are claimed, never pushed.",
+      "rules": [
+        "Every swap pays 0.2% of its ETH side into the pool's pot.",
+        "A buy of at least max(MIN_BUY, 1% of the pot) becomes the last buyer and resets the 1 hour clock.",
+        "When the clock runs out, the last buyer can claim 80% of the pot; the rest seeds the next round.",
+        "Settlement happens on the next swap or when anyone calls settle(); payouts are pull-only via claim()."
+      ],
+      "fee": {
+        "kind": "fixed",
+        "bps": 20,
+        "recipient": "pool pot",
+        "note": "0.2% of the ETH side into the pot"
+      },
+      "date": "2026-10-06",
+      "auditUrl": "https://github.com/aeonfun/univ4-hooks/blob/main/audits/lastbuyerwins.md",
+      "deployer": "0x0DE98e661606EcFC448da7A8276DdE4de45200C8",
+      "flagBits": 8396,
+      "callbacks": [
+        "beforeInitialize",
+        "beforeSwap",
+        "afterSwap",
+        "beforeSwapReturnDelta",
+        "afterSwapReturnDelta"
+      ]
+    },
+    {
+      "name": "TeamWar",
+      "source": "aeon",
+      "verified": true,
+      "category": "Games",
+      "klass": "VALUE",
+      "template": "freeform",
+      "stage": "deployed",
+      "flags": "0x20CC",
+      "addresses": {
+        "base": "0x8DfA52588d4423e96a93E6923BdE3240af6320cC",
+        "robinhood": "0x9C657d8637E98b9299Be6e4e23d52fD2713aA0Cc"
+      },
+      "mechanic": "Pick red or blue. Each week the team that trades more ETH takes the losing team's pot.",
+      "plain": "A weekly team game for ETH pools. Join red or blue with joinTeam(). Every trade you make then pays 0.25% of its ETH side into your team's pot and adds to your team's weekly volume. When the week ends (Monday 00:00 UTC), the team with more volume splits both pots, shared by how much each member traded. A tie gives each team its own pot back. Players who never join trade normally and pay no game fee.",
+      "rules": [
+        "Join a team per pool with joinTeam(); switching takes effect the next week.",
+        "A member's swap pays 0.25% of its ETH side into their team's weekly pot and adds its ETH size to the team's volume.",
+        "After Monday 00:00 UTC the higher-volume team splits both pots by member volume; a tie returns each team its own pot.",
+        "Non-members pay no game fee; claims are pull-only per (pool, week) via claim()."
+      ],
+      "fee": {
+        "kind": "fixed",
+        "bps": 25,
+        "recipient": "team pot",
+        "note": "0.25% of the ETH side into your team's pot, members only"
+      },
+      "date": "2026-10-06",
+      "auditUrl": "https://github.com/aeonfun/univ4-hooks/blob/main/audits/teamwar.md",
+      "deployer": "0x0DE98e661606EcFC448da7A8276DdE4de45200C8",
+      "flagBits": 8396,
+      "callbacks": [
+        "beforeInitialize",
+        "beforeSwap",
+        "afterSwap",
+        "beforeSwapReturnDelta",
+        "afterSwapReturnDelta"
+      ]
+    },
+    {
+      "name": "Twigpine Wrap Hook",
+      "source": "community",
+      "verified": false,
+      "category": "Orders",
+      "klass": "VALUE",
+      "template": "freeform",
+      "stage": "deployed",
+      "flags": "0x2888",
+      "addresses": {
+        "base": "0xf7423f48886F86F551B517254d21AF4267732888"
+      },
+      "mechanic": "1:1 wrapper hook for TWIG (Twigpine), the ERC20Wrapper of GITLAWB on Base",
+      "plain": "1:1 wrapper hook for TWIG (Twigpine), the ERC20Wrapper of GITLAWB on Base. Swaps on the TWIG/GITLAWB pool (fee 0, tick spacing 1) are filled by wrapping GITLAWB into TWIG or unwrapping TWIG into GITLAWB at exactly 1:1, with no fee. Same design as Uniswap's WETH hook, built on a byte-identical copy of BaseTokenWrapperHook from Uniswap's v4-hooks-public (commit e4eabe5).\n\nFlags: beforeInitialize, beforeAddLiquidity (adding liquidity is blocked), beforeSwap, beforeSwapReturnDelta\nNo owner, not upgradeable, no custom hookData, no dynamic fee\nAudited by aeon's sc-audit on 2026-10-04 (clean). Tested on a Base mainnet fork.\nWebsite: https://twigpine.com/ \u00b7 Wrap page: https://wrap.twigpine.com/",
+      "rules": [
+        "Swaps on the GITLAWB/TWIG pool are filled 1:1 by wrapping GITLAWB into TWIG or unwrapping TWIG into GITLAWB, with no fee.",
+        "Adding liquidity always reverts; the pool never holds LP liquidity, so pool price never affects the rate.",
+        "Only the fee-0 GITLAWB/TWIG pair can initialize a pool with this hook."
+      ],
+      "fee": {
+        "kind": "none",
+        "bps": 0,
+        "recipient": "",
+        "note": "No fee of its own"
+      },
+      "date": "2026-10-03",
+      "auditUrl": "https://github.com/aeonfun/univ4-hooks/blob/main/audits/twigpine-wrap-hook.md",
+      "flagBits": 10376,
+      "callbacks": [
+        "beforeInitialize",
+        "beforeAddLiquidity",
+        "beforeSwap",
+        "beforeSwapReturnDelta"
+      ]
+    },
+    {
+      "name": "PerpRegimeFee",
+      "source": "community",
+      "verified": false,
+      "category": "Fees",
+      "klass": "FEE",
+      "template": "freeform",
+      "stage": "deployed",
+      "flags": "0xC4",
+      "addresses": {
+        "base": "0x190D7F16f9385026cb243BD78F1181427d4Cc0C4",
+        "elysium": "0x1dF778Efb0116CCCfA92c613703D4F3A66BC00C4"
+      },
+      "mechanic": "Sets the LP fee from a market regime posted by the operator's wallet, with a fixed operator skim on top of the universal AeonFee.",
+      "plain": "A dynamic-fee v4 hook. The operator's wallet sets the market regime and beforeSwap overrides the LP fee to match (risk-on 0.10%, neutral 0.30%, risk-off 1.00%). On top of the universal 10 bps AeonFee, afterSwap takes a fixed 10 bps operator fee, on exact-in and exact-out.",
+      "rules": [
+        "beforeSwap sets the LP fee from the oracle regime: risk-on 0.10%, neutral 0.30% (default), risk-off 1.00%.",
+        "The regime fee only applies to pools created with the dynamic-fee flag; a static-fee pool ignores the override but still pays the operator skim.",
+        "The regime is set off-chain by the operator's wallet via updateRegime (onlyOracle); the oracle address is immutable and is not an on-chain feed.",
+        "A fixed 10 bps operator fee is taken on top of the universal 10 bps AeonFee, both to immutable recipients, with no custody."
+      ],
+      "fee": {
+        "kind": "fixed",
+        "bps": 10,
+        "recipient": "0x805073311cB90854029Df7De4b25211F7a18cd7a",
+        "note": "Fixed 10 bps operator fee, on top of the universal 10 bps AeonFee and the dynamic regime LP fee."
+      },
+      "date": "2026-11-10",
+      "deployer": "0x805073311cB90854029Df7De4b25211F7a18cd7a",
+      "flagBits": 196,
+      "callbacks": [
+        "beforeSwap",
+        "afterSwap",
+        "afterSwapReturnDelta"
+      ],
+      "auditUrl": ""
+    }
+  ]
+}
